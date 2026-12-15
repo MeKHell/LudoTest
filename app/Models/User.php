@@ -95,4 +95,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(LibraryEntry::class);
     }
+
+    public function registrationTokens(): HasMany
+    {
+        return $this->hasMany(RegistrationToken::class);
+    }
 }

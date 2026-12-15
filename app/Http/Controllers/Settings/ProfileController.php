@@ -8,6 +8,8 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -21,7 +23,31 @@ class ProfileController extends Controller
         return Inertia::render('settings/profile', [
             'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
             'status' => $request->session()->get('status'),
+            'registrationTokens' => $request->user()
+                ->registrationTokens()
+                ->latest()
+                ->get(['id', 'token', 'created_at']),
         ]);
+    }
+
+    /**
+     * Create a one-time registration token for this member to share.
+     */
+    public function storeRegistrationToken(Request $request): RedirectResponse
+    {
+        $user = $request->user();
+
+        if ($user->registrationTokens()->count() >= 5) {
+            throw ValidationException::withMessages([
+                'registration_token' => 'You already have 5 unused invite tokens.',
+            ]);
+        }
+
+        $user->registrationTokens()->create([
+            'token' => Str::random(32),
+        ]);
+
+        return to_route('profile.edit');
     }
 
     /**

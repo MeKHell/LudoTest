@@ -96,4 +96,25 @@ class ProfileUpdateTest extends TestCase
 
         $this->assertNotNull($user->fresh());
     }
+
+    public function test_a_member_can_generate_an_invite_token()
+    {
+        $user = User::factory()->create();
+
+        $response = $this
+            ->actingAs($user)
+            ->post(route('profile.registration-token.store'));
+
+        $response->assertRedirect(route('profile.edit'));
+
+        $token = $user->registrationTokens()->first();
+        $this->assertNotNull($token);
+        $this->assertSame(32, strlen($token->token));
+
+        $this->actingAs($user)
+            ->get(route('profile.edit'))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->where('registrationTokens.0.token', $token->token));
+    }
 }

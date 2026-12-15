@@ -23,9 +23,11 @@ const breadcrumbs: BreadcrumbItem[] = [
 export default function Profile({
     mustVerifyEmail,
     status,
+    registrationTokens,
 }: {
     mustVerifyEmail: boolean;
     status?: string;
+    registrationTokens: { id: number; token: string }[];
 }) {
     const { auth } = usePage<SharedData>().props;
 
@@ -124,6 +126,47 @@ export default function Profile({
                                     </Transition>
                                 </div>
                             </>
+                        )}
+                    </Form>
+                </div>
+
+                <div className="space-y-6">
+                    <HeadingSmall
+                        title="Invite token"
+                        description="Generate a one-time token and share it with someone you want to invite. Registration deletes the token, so it cannot be used again."
+                    />
+
+                    {registrationTokens.length > 0 && (
+                        <ul className="space-y-2">
+                            {registrationTokens.map((invite) => (
+                                <li key={invite.id}>
+                                    <Input
+                                        readOnly
+                                        value={invite.token}
+                                        aria-label="Unused invite token"
+                                    />
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+
+                    <Form
+                        {...ProfileController.storeRegistrationToken.form()}
+                        options={{ preserveScroll: true }}
+                    >
+                        {({ processing, errors }) => (
+                            <div className="space-y-2">
+                                <Button
+                                    disabled={
+                                        processing ||
+                                        registrationTokens.length >= 5
+                                    }
+                                    data-test="generate-registration-token"
+                                >
+                                    Generate token
+                                </Button>
+                                <InputError message={errors.registration_token} />
+                            </div>
                         )}
                     </Form>
                 </div>
