@@ -2,10 +2,13 @@
 
 namespace App\Actions\Fortify;
 
+use App\Models\RegistrationToken;
 use App\Models\Role;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Laravel\Fortify\Contracts\CreatesNewUsers;
 
 class CreateNewUser implements CreatesNewUsers
@@ -29,19 +32,35 @@ class CreateNewUser implements CreatesNewUsers
                 Rule::unique(User::class),
             ],
             'password' => $this->passwordRules(),
+            'registration_token' => ['required', 'string', 'max:64'],
         ])->validate();
 
-        $user = User::create([
-            'name' => $input['name'],
-            'email' => $input['email'],
-            'password' => $input['password'],
-        ]);
+        return DB::transaction(function () use ($input) {
+            $invite = RegistrationToken::query()
+                ->where('token', $input['registration_token'])
+                ->lockForUpdate()
+                ->first();
 
-        $userRole = Role::where('slug', 'user')->first();
-        if ($userRole) {
-            $user->roles()->attach($userRole);
-        }
+            if ($invite === null) {
+                throw ValidationException::withMessages([
+                    'registration_token' => 'This invite token is invalid.',
+                ]);
+            }
 
-        return $user;
+            $user = User::create([
+                'name' => $input['name'],
+                'email' => $input['email'],
+                'password' => $input['password'],
+            ]);
+
+            $userRole = Role::where('slug', 'user')->first();
+            if ($userRole) {
+                $user->roles()->attach($userRole);
+            }
+
+            $invite->delete();
+
+            return $user;
+        });
     }
 }

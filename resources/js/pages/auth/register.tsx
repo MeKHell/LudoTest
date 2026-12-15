@@ -14,7 +14,7 @@ export default function Register() {
     return (
         <AuthLayout
             title="Create an account"
-            description="Enter your details below to create your account"
+            description="Enter your details and the community token to create your account"
         >
             <Head title="Register" />
             <Form
@@ -90,10 +90,26 @@ export default function Register() {
                                 />
                             </div>
 
+                            <div className="grid gap-2">
+                                <Label htmlFor="registration_token">
+                                    Community token
+                                </Label>
+                                <Input
+                                    id="registration_token"
+                                    type="password"
+                                    required
+                                    tabIndex={5}
+                                    autoComplete="off"
+                                    name="registration_token"
+                                    placeholder="Community token"
+                                />
+                                <InputError message={errors.registration_token} />
+                            </div>
+
                             <Button
                                 type="submit"
                                 className="mt-2 w-full"
-                                tabIndex={5}
+                                tabIndex={6}
                                 data-test="register-user-button"
                             >
                                 {processing && <Spinner />}
@@ -103,7 +119,7 @@ export default function Register() {
 
                         <div className="text-center text-sm text-muted-foreground">
                             Already have an account?{' '}
-                            <TextLink href={login()} tabIndex={6}>
+                            <TextLink href={login()} tabIndex={7}>
                                 Log in
                             </TextLink>
                         </div>
