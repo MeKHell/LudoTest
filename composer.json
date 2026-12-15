@@ -30,6 +30,9 @@
         "nunomaduro/collision": "^8.6",
         "phpunit/phpunit": "^11.5.3"
     },
+    "platform": {
+        "php": "8.2.36"
+    },
     "autoload": {
         "files": [
             "app/Helpers.php"
@@ -98,6 +101,9 @@
         "allow-plugins": {
             "pestphp/pest-plugin": true,
             "php-http/discovery": true
+        },
+        "platform": {
+            "php": "8.2.36"
         }
     },
     "minimum-stability": "stable",
