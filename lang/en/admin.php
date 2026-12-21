@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'title' => 'Accounts',
+    'description' => 'Suspend, reactivate, delete, or require a new password. Super-admins can also grant and remove the admin role.',
+    'name' => 'Name',
+    'email' => 'Email',
+    'roles' => 'Roles',
+    'status' => 'Status',
+    'actions' => 'Actions',
+    'active' => 'Active',
+    'suspended' => 'Suspended',
+    'password_change_required' => 'Password change required',
+    'role_super_admin' => 'Super-admin',
+    'role_admin' => 'Admin',
+    'role_user' => 'User',
+    'grant_admin' => 'Grant admin',
+    'revoke_admin' => 'Remove admin',
+    'suspend' => 'Suspend',
+    'reactivate' => 'Reactivate',
+    'force_password' => 'Force password change',
+    'delete' => 'Delete',
+    'cancel' => 'Cancel',
+    'delete_confirm_title' => 'Delete this account?',
+    'delete_confirm_body' => '{name} and the data tied to this account will be permanently deleted.',
+    'empty' => 'No accounts yet.',
+];

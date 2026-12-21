@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'title' => 'Comptes',
+    'description' => 'Suspendre, réactiver, supprimer ou exiger un nouveau mot de passe. Les super-administrateurs peuvent aussi accorder et retirer le rôle administrateur.',
+    'name' => 'Nom',
+    'email' => 'E-mail',
+    'roles' => 'Rôles',
+    'status' => 'Statut',
+    'actions' => 'Actions',
+    'active' => 'Actif',
+    'suspended' => 'Suspendu',
+    'password_change_required' => 'Changement de mot de passe exigé',
+    'role_super_admin' => 'Super-administrateur',
+    'role_admin' => 'Administrateur',
+    'role_user' => 'Utilisateur',
+    'grant_admin' => 'Accorder admin',
+    'revoke_admin' => 'Retirer admin',
+    'suspend' => 'Suspendre',
+    'reactivate' => 'Réactiver',
+    'force_password' => 'Forcer le changement de mot de passe',
+    'delete' => 'Supprimer',
+    'cancel' => 'Annuler',
+    'delete_confirm_title' => 'Supprimer ce compte ?',
+    'delete_confirm_body' => '{name} et les données liées à ce compte seront définitivement supprimés.',
+    'empty' => 'Aucun compte.',
+];

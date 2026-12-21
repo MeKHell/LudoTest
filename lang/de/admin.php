@@ -1,0 +1,27 @@
+<?php
+
+return [
+    'title' => 'Konten',
+    'description' => 'Konten sperren, reaktivieren, löschen oder eine Passwortänderung verlangen. Super-Admins können zusätzlich die Admin-Rolle vergeben und entziehen.',
+    'name' => 'Name',
+    'email' => 'E-Mail',
+    'roles' => 'Rollen',
+    'status' => 'Status',
+    'actions' => 'Aktionen',
+    'active' => 'Aktiv',
+    'suspended' => 'Gesperrt',
+    'password_change_required' => 'Passwortänderung erforderlich',
+    'role_super_admin' => 'Super-Admin',
+    'role_admin' => 'Admin',
+    'role_user' => 'Benutzer',
+    'grant_admin' => 'Admin gewähren',
+    'revoke_admin' => 'Admin entziehen',
+    'suspend' => 'Sperren',
+    'reactivate' => 'Reaktivieren',
+    'force_password' => 'Passwortänderung erzwingen',
+    'delete' => 'Löschen',
+    'cancel' => 'Abbrechen',
+    'delete_confirm_title' => 'Dieses Konto löschen?',
+    'delete_confirm_body' => '{name} und die mit diesem Konto verbundenen Daten werden dauerhaft gelöscht.',
+    'empty' => 'Noch keine Konten.',
+];

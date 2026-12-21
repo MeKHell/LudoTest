@@ -7,6 +7,7 @@ return [
     'games' => 'Jeux',
     'login' => 'Connexion',
     'admin' => 'Administrateur',
+    'accounts' => 'Comptes',
     'profile' => 'Profil',
     'logout' => 'Déconnexion',
     'platform' => 'Plateforme',
