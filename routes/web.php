@@ -1,16 +1,20 @@
 <?php
 
+use App\Models\Game;
+use App\Services\GameService;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
 Route::middleware(['auth'])->group(function () {
     Route::get('dashboard', function () {
         syncLangFiles(['dashboard', 'menu']);
+
         return Inertia::render('dashboard');
     })->name('dashboard');
 
     Route::get('/', function () {
         syncLangFiles(['welcome', 'auth', 'menu']);
+
         return Inertia::render(
             'welcome',
         );
@@ -18,18 +22,21 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('game/{src}/{id}', function ($src, $id) {
         $name = request()->query('name');
-        $game = app(\App\Services\GameService::class)->ensureGameInDb($id, $src, $name);
+        $game = app(GameService::class)->ensureGameInDb($id, $src, $name);
+
         return redirect()->route('game_internal', ['id' => $game->id]);
-    })->name('game')->whereIn('src', array_keys(config("app.src_list")));
+    })->name('game')->whereIn('src', array_keys(config('app.src_list')));
 
     Route::get('game/{id}', function ($id) {
-        \App\Models\Game::findOrFail($id);
+        Game::findOrFail($id);
         syncLangFiles(['game', 'menu']);
+
         return Inertia::render('game', ['id' => $id, 'src' => null]);
     })->name('game_internal')->whereNumber('id');
 
     Route::get('search', function () {
         syncLangFiles(['search', 'menu']);
+
         return Inertia::render('search');
     });
 });

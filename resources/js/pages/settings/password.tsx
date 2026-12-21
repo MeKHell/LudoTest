@@ -2,9 +2,9 @@ import PasswordController from '@/actions/App/Http/Controllers/Settings/Password
 import InputError from '@/components/input-error';
 import AppLayout from '@/layouts/app-layout';
 import SettingsLayout from '@/layouts/settings/layout';
-import { type BreadcrumbItem } from '@/types';
+import { type BreadcrumbItem, type SharedData } from '@/types';
 import { Transition } from '@headlessui/react';
-import { Form, Head } from '@inertiajs/react';
+import { Form, Head, usePage } from '@inertiajs/react';
 import { useRef } from 'react';
 
 import HeadingSmall from '@/components/heading-small';
@@ -23,6 +23,8 @@ const breadcrumbs: BreadcrumbItem[] = [
 export default function Password() {
     const passwordInput = useRef<HTMLInputElement>(null);
     const currentPasswordInput = useRef<HTMLInputElement>(null);
+    const { auth } = usePage<SharedData>().props;
+    const mustChangePassword = Boolean(auth.user?.must_change_password);
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
@@ -34,6 +36,12 @@ export default function Password() {
                         title="Update password"
                         description="Ensure your account is using a long, random password to stay secure"
                     />
+
+                    {mustChangePassword && (
+                        <p className="text-sm text-muted-foreground">
+                            An administrator requires you to change your password before you can continue.
+                        </p>
+                    )}
 
                     <Form
                         {...PasswordController.update.form()}
