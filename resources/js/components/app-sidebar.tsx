@@ -11,14 +11,17 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard, home } from '@/routes';
-import { type NavItem } from '@/types';
-import { Link } from '@inertiajs/react';
-import { Link as LinkIcon, Folder, LayoutGrid, Search } from 'lucide-react';
+import { type NavItem, type SharedData } from '@/types';
+import { Link, usePage } from '@inertiajs/react';
+import { Link as LinkIcon, Folder, LayoutGrid, Search, Shield } from 'lucide-react';
 import AppLogo from './app-logo';
 import { useLang } from '@/hooks/useLang';
 
 export function AppSidebar() {
     const { t } = useLang();
+    const { auth } = usePage<SharedData>().props;
+    const roles = auth.user?.roles ?? [];
+    const isAdmin = roles.includes('admin') || roles.includes('super-admin');
 
     const mainNavItems: NavItem[] = [
         {
@@ -32,6 +35,14 @@ export function AppSidebar() {
             icon: Search,
         },
     ];
+
+    if (isAdmin) {
+        mainNavItems.push({
+            title: 'menu.accounts',
+            href: '/admin/users',
+            icon: Shield,
+        });
+    }
 
     const footerNavItems: NavItem[] = [
         {
