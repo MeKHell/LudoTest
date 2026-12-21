@@ -12,6 +12,7 @@ class RoleSeeder extends Seeder
      */
     public function run(): void
     {
+        Role::updateOrCreate(['slug' => 'super-admin'], ['name' => 'Super administrator']);
         Role::updateOrCreate(['slug' => 'admin'], ['name' => 'Administrator']);
         Role::updateOrCreate(['slug' => 'user'], ['name' => 'User']);
     }
