@@ -24,4 +24,7 @@ return [
     'delete_confirm_title' => 'Supprimer ce compte ?',
     'delete_confirm_body' => '{name} et les données liées à ce compte seront définitivement supprimés.',
     'empty' => 'Aucun compte.',
+    'search' => 'Rechercher des comptes',
+    'search_placeholder' => 'Rechercher par nom ou e-mail',
+    'no_matches' => 'Aucun compte ne correspond à cette recherche.',
 ];

@@ -24,4 +24,7 @@ return [
     'delete_confirm_title' => 'Delete this account?',
     'delete_confirm_body' => '{name} and the data tied to this account will be permanently deleted.',
     'empty' => 'No accounts yet.',
+    'search' => 'Search accounts',
+    'search_placeholder' => 'Search by name or email',
+    'no_matches' => 'No accounts match that search.',
 ];

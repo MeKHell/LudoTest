@@ -9,6 +9,8 @@ import {
     DialogTitle,
     DialogTrigger,
 } from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import {
     Table,
     TableBody,
@@ -20,6 +22,8 @@ import {
 import { useLang } from '@/hooks/useLang';
 import AppLayout from '@/layouts/app-layout';
 import { Head, router } from '@inertiajs/react';
+import { Search } from 'lucide-react';
+import { useMemo, useState } from 'react';
 
 interface ManagedUser {
     id: number;
@@ -45,6 +49,19 @@ const roleKeys: Record<string, string> = {
 
 export default function AdminUsers({ users }: { users: ManagedUser[] }) {
     const { t } = useLang();
+    const [query, setQuery] = useState('');
+    const normalizedQuery = query.trim().toLowerCase();
+    const visibleUsers = useMemo(() => {
+        if (normalizedQuery === '') {
+            return users;
+        }
+
+        return users.filter(
+            (user) =>
+                user.name.toLowerCase().includes(normalizedQuery) ||
+                user.email.toLowerCase().includes(normalizedQuery),
+        );
+    }, [users, normalizedQuery]);
 
     return (
         <AppLayout
@@ -58,6 +75,22 @@ export default function AdminUsers({ users }: { users: ManagedUser[] }) {
                     description={t('admin.description')}
                 />
 
+                <div className="grid max-w-md gap-2">
+                    <Label htmlFor="admin-user-search">{t('admin.search')}</Label>
+                    <div className="relative">
+                        <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
+                        <Input
+                            id="admin-user-search"
+                            type="search"
+                            value={query}
+                            onChange={(event) => setQuery(event.target.value)}
+                            placeholder={t('admin.search_placeholder')}
+                            className="pl-10"
+                            autoComplete="off"
+                        />
+                    </div>
+                </div>
+
                 <Table>
                     <TableHeader>
                         <TableRow>
@@ -69,12 +102,16 @@ export default function AdminUsers({ users }: { users: ManagedUser[] }) {
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {users.length === 0 && (
+                        {visibleUsers.length === 0 && (
                             <TableRow>
-                                <TableCell colSpan={5}>{t('admin.empty')}</TableCell>
+                                <TableCell colSpan={5}>
+                                    {users.length === 0
+                                        ? t('admin.empty')
+                                        : t('admin.no_matches')}
+                                </TableCell>
                             </TableRow>
                         )}
-                        {users.map((user) => (
+                        {visibleUsers.map((user) => (
                             <TableRow key={user.id}>
                                 <TableCell>{user.name}</TableCell>
                                 <TableCell>{user.email}</TableCell>

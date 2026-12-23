@@ -24,4 +24,7 @@ return [
     'delete_confirm_title' => 'Dieses Konto löschen?',
     'delete_confirm_body' => '{name} und die mit diesem Konto verbundenen Daten werden dauerhaft gelöscht.',
     'empty' => 'Noch keine Konten.',
+    'search' => 'Konten suchen',
+    'search_placeholder' => 'Nach Name oder E-Mail suchen',
+    'no_matches' => 'Keine Konten entsprechen dieser Suche.',
 ];
