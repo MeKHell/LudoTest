@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Password;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -109,6 +110,9 @@ class UserController extends Controller
         $user->must_change_password = true;
         $user->save();
         $this->deleteSessions($user);
+
+        $token = Password::broker()->createToken($user);
+        $user->sendPasswordResetNotification($token);
 
         return back();
     }

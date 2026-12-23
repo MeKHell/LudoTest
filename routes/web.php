@@ -1,9 +1,14 @@
 <?php
 
+use App\Http\Controllers\Auth\ForcedPasswordResetController;
 use App\Models\Game;
 use App\Services\GameService;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
+
+Route::middleware('guest')->group(function () {
+    Route::get('password/forced', [ForcedPasswordResetController::class, 'create'])->name('password.forced');
+});
 
 Route::middleware(['auth'])->group(function () {
     Route::get('dashboard', function () {

@@ -10,7 +10,7 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsureAccountIsActive
 {
     /**
-     * Log out suspended accounts, and keep a forced password change on the password page.
+     * Log out suspended accounts, and send a forced password reset to the email procedure screen.
      *
      * @param  Closure(Request): (Response)  $next
      */
@@ -32,8 +32,12 @@ class EnsureAccountIsActive
             ]);
         }
 
-        if ($user->must_change_password && ! $request->routeIs('user-password.edit', 'user-password.update', 'logout')) {
-            return redirect()->route('user-password.edit');
+        if ($user->must_change_password) {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('password.forced');
         }
 
         return $next($request);

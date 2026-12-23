@@ -6,6 +6,7 @@ use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Models\User;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -66,6 +67,12 @@ class FortifyServiceProvider extends ServiceProvider
                 throw ValidationException::withMessages([
                     'email' => __('auth.suspended'),
                 ]);
+            }
+
+            if ($user->must_change_password) {
+                throw new HttpResponseException(
+                    redirect()->route('password.forced')
+                );
             }
 
             return $user;

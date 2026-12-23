@@ -4,9 +4,11 @@ namespace Tests\Feature;
 
 use App\Models\Role;
 use App\Models\User;
+use App\Notifications\AdminForcedPasswordReset;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\URL;
 use Tests\TestCase;
 
@@ -64,6 +66,7 @@ class AdminUsersTest extends TestCase
         $this->assertNull($member->fresh()->suspended_at);
 
         $this->storeSession($member);
+        Notification::fake();
 
         $this->actingAs($admin)
             ->post(route('admin.users.force-password', $member, absolute: false))
@@ -72,6 +75,7 @@ class AdminUsersTest extends TestCase
         $this->assertTrue($member->fresh()->must_change_password);
         $this->assertDatabaseMissing('sessions', ['user_id' => $member->id]);
         $this->assertTrue(Hash::check('password', $member->fresh()->password));
+        Notification::assertSentTo($member, AdminForcedPasswordReset::class);
     }
 
     public function test_an_admin_can_delete_a_user()
@@ -132,32 +136,61 @@ class AdminUsersTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_a_user_who_must_change_their_password_is_kept_on_the_password_page_until_they_do()
+    public function test_a_user_who_must_reset_their_password_cannot_log_in_until_they_use_the_email_link()
     {
         $member = $this->userWithRole('user');
         $member->forceFill(['must_change_password' => true])->save();
 
+        $this->post(route('login.store', absolute: false), [
+            'email' => $member->email,
+            'password' => 'password',
+        ])->assertRedirect(route('password.forced'));
+
+        $this->assertGuest();
+
+        $this->get(route('password.forced', absolute: false))
+            ->assertOk()
+            ->assertInertia(fn ($page) => $page
+                ->component('auth/forced-password-reset'));
+
         $this->actingAs($member)
             ->get(route('dashboard', absolute: false))
-            ->assertRedirect(route('user-password.edit'));
+            ->assertRedirect(route('password.forced'));
 
-        $this->actingAs($member)
-            ->get(route('user-password.edit', absolute: false))
-            ->assertOk();
+        $this->assertGuest();
+    }
 
-        $this->actingAs($member)
-            ->put(route('user-password.update', absolute: false), [
-                'current_password' => 'password',
+    public function test_resetting_the_password_from_the_email_link_clears_the_forced_reset()
+    {
+        Notification::fake();
+
+        $member = $this->userWithRole('user');
+        $member->forceFill(['must_change_password' => true])->save();
+
+        $this->post(route('password.email', absolute: false), [
+            'email' => $member->email,
+        ]);
+
+        Notification::assertSentTo($member, AdminForcedPasswordReset::class, function ($notification) use ($member) {
+            $this->post(route('password.update', absolute: false), [
+                'token' => $notification->token,
+                'email' => $member->email,
                 'password' => 'new-password-1',
                 'password_confirmation' => 'new-password-1',
-            ])
-            ->assertRedirect();
+            ])->assertRedirect(route('login'));
+
+            return true;
+        });
 
         $this->assertFalse($member->fresh()->must_change_password);
+        $this->assertTrue(Hash::check('new-password-1', $member->fresh()->password));
 
-        $this->actingAs($member->fresh())
-            ->get(route('dashboard', absolute: false))
-            ->assertOk();
+        $this->post(route('login.store', absolute: false), [
+            'email' => $member->email,
+            'password' => 'new-password-1',
+        ])->assertRedirect(route('dashboard', absolute: false));
+
+        $this->assertAuthenticated();
     }
 
     public function test_an_admin_cannot_change_roles_or_manage_a_super_admin_or_themselves()

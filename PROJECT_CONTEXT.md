@@ -10,7 +10,7 @@ LudoTest is a board game database and review toy app built with Laravel 12 and R
 - **Super-admin:** Only a super-admin can grant or remove the `admin` role, from `/admin/users`. The super-admin role itself is not granted from that page. Assign it with `php artisan user:make-super-admin {email}` on an existing account, or locally via `LocalDevelopmentSeeder` (`test0@example.com`).
 - **Account actions:** Admins and super-admins can suspend, reactivate, delete, or force a password change on another account. They cannot act on their own account. A regular admin cannot act on a super-admin. The last super-admin cannot be suspended or deleted.
 - **Suspension:** `users.suspended_at` blocks login and logs out an open session.
-- **Forced password change:** `users.must_change_password` keeps the user on the password page (and logout) until they set a new password. The current password is still required.
+- **Forced password change:** `users.must_change_password` logs the account out, emails an administrator password-reset link, and blocks login until the password is reset from that email. The account is not suspended. A login attempt redirects to `/password/forced`, which tells the user to follow the email and links to `/forgot-password` if they cannot find it.
 
 
 ## Key Technologies

@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Notifications\AdminForcedPasswordReset;
+use Illuminate\Auth\Notifications\ResetPassword as ResetPasswordNotification;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -135,5 +137,21 @@ class User extends Authenticatable
     public function registrationTokens(): HasMany
     {
         return $this->hasMany(RegistrationToken::class);
+    }
+
+    /**
+     * Send the password reset notification, using the administrator wording when a reset is required.
+     */
+    public function sendPasswordResetNotification(#[\SensitiveParameter] $token): void
+    {
+        $locale = $this->lang ?: config('app.locale');
+
+        if ($this->must_change_password) {
+            $this->notify((new AdminForcedPasswordReset($token))->locale($locale));
+
+            return;
+        }
+
+        $this->notify((new ResetPasswordNotification($token))->locale($locale));
     }
 }
