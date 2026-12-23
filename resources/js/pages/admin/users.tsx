@@ -1,4 +1,5 @@
 import Heading from '@/components/heading';
+import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -7,8 +8,14 @@ import {
     DialogDescription,
     DialogFooter,
     DialogTitle,
-    DialogTrigger,
 } from '@/components/ui/dialog';
+import {
+    DropdownMenu,
+    DropdownMenuContent,
+    DropdownMenuItem,
+    DropdownMenuSeparator,
+    DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import {
@@ -22,7 +29,7 @@ import {
 import { useLang } from '@/hooks/useLang';
 import AppLayout from '@/layouts/app-layout';
 import { Head, router } from '@inertiajs/react';
-import { Search } from 'lucide-react';
+import { ChevronDown, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 
 interface ManagedUser {
@@ -76,9 +83,11 @@ export default function AdminUsers({ users }: { users: ManagedUser[] }) {
                 />
 
                 <div className="grid max-w-md gap-2">
-                    <Label htmlFor="admin-user-search">{t('admin.search')}</Label>
+                    <Label htmlFor="admin-user-search">
+                        {t('admin.search')}
+                    </Label>
                     <div className="relative">
-                        <Search className="text-muted-foreground absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2" />
+                        <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                         <Input
                             id="admin-user-search"
                             type="search"
@@ -116,9 +125,13 @@ export default function AdminUsers({ users }: { users: ManagedUser[] }) {
                                 <TableCell>{user.name}</TableCell>
                                 <TableCell>{user.email}</TableCell>
                                 <TableCell>
-                                    {user.roles
-                                        .map((role) => t(roleKeys[role] ?? role))
-                                        .join(', ')}
+                                    <div className="flex flex-col gap-1">
+                                        {user.roles.map((role) => (
+                                            <span key={role}>
+                                                {t(roleKeys[role] ?? role)}
+                                            </span>
+                                        ))}
+                                    </div>
                                 </TableCell>
                                 <TableCell>
                                     <div className="flex flex-col gap-1">
@@ -129,82 +142,15 @@ export default function AdminUsers({ users }: { users: ManagedUser[] }) {
                                         </span>
                                         {user.must_change_password && (
                                             <span className="text-muted-foreground">
-                                                {t('admin.password_change_required')}
+                                                {t(
+                                                    'admin.password_change_required',
+                                                )}
                                             </span>
                                         )}
                                     </div>
                                 </TableCell>
                                 <TableCell>
-                                    <div className="flex flex-wrap gap-2">
-                                        {user.can_change_role && (
-                                            <Button
-                                                size="sm"
-                                                variant="outline"
-                                                onClick={() =>
-                                                    router.patch(
-                                                        `/admin/users/${user.id}/role`,
-                                                        { admin: !user.is_admin },
-                                                        { preserveScroll: true },
-                                                    )
-                                                }
-                                            >
-                                                {user.is_admin
-                                                    ? t('admin.revoke_admin')
-                                                    : t('admin.grant_admin')}
-                                            </Button>
-                                        )}
-                                        {user.can_suspend && (
-                                            <Button
-                                                size="sm"
-                                                variant="outline"
-                                                onClick={() =>
-                                                    router.patch(
-                                                        `/admin/users/${user.id}/suspend`,
-                                                        {},
-                                                        { preserveScroll: true },
-                                                    )
-                                                }
-                                            >
-                                                {t('admin.suspend')}
-                                            </Button>
-                                        )}
-                                        {user.can_reactivate && (
-                                            <Button
-                                                size="sm"
-                                                variant="outline"
-                                                onClick={() =>
-                                                    router.patch(
-                                                        `/admin/users/${user.id}/reactivate`,
-                                                        {},
-                                                        { preserveScroll: true },
-                                                    )
-                                                }
-                                            >
-                                                {t('admin.reactivate')}
-                                            </Button>
-                                        )}
-                                        {user.can_force_password && (
-                                            <Button
-                                                size="sm"
-                                                variant="outline"
-                                                onClick={() =>
-                                                    router.post(
-                                                        `/admin/users/${user.id}/force-password`,
-                                                        {},
-                                                        { preserveScroll: true },
-                                                    )
-                                                }
-                                            >
-                                                {t('admin.force_password')}
-                                            </Button>
-                                        )}
-                                        {user.can_delete && (
-                                            <DeleteAccountButton
-                                                userId={user.id}
-                                                name={user.name}
-                                            />
-                                        )}
-                                    </div>
+                                    <UserActionsMenu user={user} />
                                 </TableCell>
                             </TableRow>
                         ))}
@@ -215,43 +161,207 @@ export default function AdminUsers({ users }: { users: ManagedUser[] }) {
     );
 }
 
-function DeleteAccountButton({
-    userId,
-    name,
-}: {
-    userId: number;
-    name: string;
-}) {
+function UserActionsMenu({ user }: { user: ManagedUser }) {
     const { t } = useLang();
+    const [menuOpen, setMenuOpen] = useState(false);
+    const [deleteOpen, setDeleteOpen] = useState(false);
+    const [deleteConfirmation, setDeleteConfirmation] = useState('');
+    const [deleteError, setDeleteError] = useState<string | null>(null);
+    const deleteNameMatches = deleteConfirmation === user.name;
+    const hasActions =
+        user.can_change_role ||
+        user.can_suspend ||
+        user.can_reactivate ||
+        user.can_force_password ||
+        user.can_delete;
+
+    if (!hasActions) {
+        return null;
+    }
 
     return (
-        <Dialog>
-            <DialogTrigger asChild>
-                <Button variant="destructive" size="sm">
-                    {t('admin.delete')}
-                </Button>
-            </DialogTrigger>
-            <DialogContent>
-                <DialogTitle>{t('admin.delete_confirm_title')}</DialogTitle>
-                <DialogDescription>
-                    {t('admin.delete_confirm_body', { name })}
-                </DialogDescription>
-                <DialogFooter className="gap-2">
-                    <DialogClose asChild>
-                        <Button variant="secondary">{t('admin.cancel')}</Button>
-                    </DialogClose>
-                    <Button
-                        variant="destructive"
-                        onClick={() =>
-                            router.delete(`/admin/users/${userId}`, {
-                                preserveScroll: true,
-                            })
-                        }
-                    >
-                        {t('admin.delete')}
+        <>
+            <DropdownMenu open={menuOpen} onOpenChange={setMenuOpen}>
+                <DropdownMenuTrigger asChild>
+                    <Button variant="outline" size="sm">
+                        {t('admin.actions')}
+                        <ChevronDown />
                     </Button>
-                </DialogFooter>
-            </DialogContent>
-        </Dialog>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                    {user.can_change_role && (
+                        <DropdownMenuItem
+                            onSelect={() =>
+                                router.patch(
+                                    `/admin/users/${user.id}/role`,
+                                    { admin: !user.is_admin },
+                                    { preserveScroll: true },
+                                )
+                            }
+                        >
+                            {user.is_admin
+                                ? t('admin.revoke_admin')
+                                : t('admin.grant_admin')}
+                        </DropdownMenuItem>
+                    )}
+                    {user.can_suspend && (
+                        <DropdownMenuItem
+                            onSelect={() =>
+                                router.patch(
+                                    `/admin/users/${user.id}/suspend`,
+                                    {},
+                                    { preserveScroll: true },
+                                )
+                            }
+                        >
+                            {t('admin.suspend')}
+                        </DropdownMenuItem>
+                    )}
+                    {user.can_reactivate && (
+                        <DropdownMenuItem
+                            onSelect={() =>
+                                router.patch(
+                                    `/admin/users/${user.id}/reactivate`,
+                                    {},
+                                    { preserveScroll: true },
+                                )
+                            }
+                        >
+                            {t('admin.reactivate')}
+                        </DropdownMenuItem>
+                    )}
+                    {user.can_force_password && (
+                        <DropdownMenuItem
+                            onSelect={() =>
+                                router.post(
+                                    `/admin/users/${user.id}/force-password`,
+                                    {},
+                                    { preserveScroll: true },
+                                )
+                            }
+                        >
+                            {t('admin.force_password')}
+                        </DropdownMenuItem>
+                    )}
+                    {user.can_delete && (
+                        <>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem
+                                className="text-destructive focus:text-destructive"
+                                onSelect={(event) => {
+                                    event.preventDefault();
+                                    setMenuOpen(false);
+                                    setDeleteOpen(true);
+                                }}
+                            >
+                                {t('admin.delete')}
+                            </DropdownMenuItem>
+                        </>
+                    )}
+                </DropdownMenuContent>
+            </DropdownMenu>
+            {user.can_delete && (
+                <Dialog
+                    open={deleteOpen}
+                    onOpenChange={(open) => {
+                        setDeleteOpen(open);
+                        if (!open) {
+                            setDeleteConfirmation('');
+                            setDeleteError(null);
+                        }
+                    }}
+                >
+                    <DialogContent>
+                        <DialogTitle>
+                            {t('admin.delete_confirm_title')}
+                        </DialogTitle>
+                        <DialogDescription>
+                            {t('admin.delete_confirm_body', {
+                                name: user.name,
+                            })}
+                        </DialogDescription>
+                        <form
+                            className="grid gap-4"
+                            onSubmit={(event) => {
+                                event.preventDefault();
+                                if (!deleteNameMatches) {
+                                    setDeleteError(t('admin.delete_failed'));
+                                    return;
+                                }
+
+                                setDeleteError(null);
+
+                                const showDeleteFailed = () => {
+                                    setDeleteError(t('admin.delete_failed'));
+                                };
+                                const stopInvalid = router.on(
+                                    'invalid',
+                                    (event) => {
+                                        event.preventDefault();
+                                        showDeleteFailed();
+                                    },
+                                );
+                                const stopException = router.on(
+                                    'exception',
+                                    (event) => {
+                                        event.preventDefault();
+                                        showDeleteFailed();
+                                    },
+                                );
+
+                                router.delete(`/admin/users/${user.id}`, {
+                                    data: { name: deleteConfirmation },
+                                    preserveScroll: true,
+                                    onError: showDeleteFailed,
+                                    onSuccess: () => {
+                                        setDeleteOpen(false);
+                                        setDeleteConfirmation('');
+                                        setDeleteError(null);
+                                    },
+                                    onFinish: () => {
+                                        stopInvalid();
+                                        stopException();
+                                    },
+                                });
+                            }}
+                        >
+                            <div className="grid gap-2">
+                                <Label htmlFor={`delete-confirm-${user.id}`}>
+                                    {t('admin.delete_confirm_name', {
+                                        name: user.name,
+                                    })}
+                                </Label>
+                                <Input
+                                    id={`delete-confirm-${user.id}`}
+                                    value={deleteConfirmation}
+                                    onChange={(event) => {
+                                        setDeleteConfirmation(
+                                            event.target.value,
+                                        );
+                                        setDeleteError(null);
+                                    }}
+                                    autoComplete="off"
+                                    autoFocus
+                                    className="border-border"
+                                />
+                                <InputError
+                                    message={deleteError ?? undefined}
+                                />
+                            </div>
+                            <DialogFooter className="gap-2">
+                                <DialogClose asChild>
+                                    <Button type="button" variant="secondary">
+                                        {t('admin.cancel')}
+                                    </Button>
+                                </DialogClose>
+                                <Button type="submit" variant="destructive">
+                                    {t('admin.delete')}
+                                </Button>
+                            </DialogFooter>
+                        </form>
+                    </DialogContent>
+                </Dialog>
+            )}
+        </>
     );
 }

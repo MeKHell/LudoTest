@@ -86,6 +86,16 @@ class UserController extends Controller
         $this->assertCanManage($request->user(), $user);
         abort_if($user->isLastSuperAdmin(), 403);
 
+        $validated = $request->validate([
+            'name' => ['required', 'string'],
+        ]);
+
+        if ($validated['name'] !== $user->name) {
+            return back()->withErrors([
+                'name' => 'The account name did not match.',
+            ]);
+        }
+
         $this->deleteSessions($user);
         $user->delete();
 

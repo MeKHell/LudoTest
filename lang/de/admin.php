@@ -23,6 +23,8 @@ return [
     'cancel' => 'Abbrechen',
     'delete_confirm_title' => 'Dieses Konto löschen?',
     'delete_confirm_body' => '{name} und die mit diesem Konto verbundenen Daten werden dauerhaft gelöscht.',
+    'delete_confirm_name' => 'Geben Sie {name} ein, um das Löschen zu bestätigen.',
+    'delete_failed' => 'Das Konto konnte nicht gelöscht werden.',
     'empty' => 'Noch keine Konten.',
     'search' => 'Konten suchen',
     'search_placeholder' => 'Nach Name oder E-Mail suchen',

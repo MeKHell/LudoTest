@@ -23,6 +23,8 @@ return [
     'cancel' => 'Annuler',
     'delete_confirm_title' => 'Supprimer ce compte ?',
     'delete_confirm_body' => '{name} et les données liées à ce compte seront définitivement supprimés.',
+    'delete_confirm_name' => 'Saisissez {name} pour confirmer la suppression.',
+    'delete_failed' => 'Le compte n’a pas pu être supprimé.',
     'empty' => 'Aucun compte.',
     'search' => 'Rechercher des comptes',
     'search_placeholder' => 'Rechercher par nom ou e-mail',

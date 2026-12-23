@@ -80,10 +80,36 @@ class AdminUsersTest extends TestCase
         $member = $this->userWithRole('user');
 
         $this->actingAs($admin)
-            ->delete(route('admin.users.destroy', $member, absolute: false))
+            ->delete(route('admin.users.destroy', $member, absolute: false), [
+                'name' => $member->name,
+            ])
             ->assertRedirect();
 
         $this->assertModelMissing($member);
+    }
+
+    public function test_deleting_an_account_requires_the_account_name()
+    {
+        $admin = $this->userWithRole('admin');
+        $member = $this->userWithRole('user');
+
+        $this->actingAs($admin)
+            ->from(route('admin.users.index', absolute: false))
+            ->delete(route('admin.users.destroy', $member, absolute: false))
+            ->assertRedirect(route('admin.users.index', absolute: false))
+            ->assertSessionHasErrors('name');
+
+        $this->assertModelExists($member);
+
+        $this->actingAs($admin)
+            ->from(route('admin.users.index', absolute: false))
+            ->delete(route('admin.users.destroy', $member, absolute: false), [
+                'name' => 'wrong name',
+            ])
+            ->assertRedirect(route('admin.users.index', absolute: false))
+            ->assertSessionHasErrors('name');
+
+        $this->assertModelExists($member);
     }
 
     public function test_a_suspended_user_cannot_log_in_and_an_open_session_is_logged_out()
@@ -151,7 +177,9 @@ class AdminUsersTest extends TestCase
             ->assertForbidden();
 
         $this->actingAs($admin)
-            ->delete(route('admin.users.destroy', $superAdmin, absolute: false))
+            ->delete(route('admin.users.destroy', $superAdmin, absolute: false), [
+                'name' => $superAdmin->name,
+            ])
             ->assertForbidden();
 
         $this->actingAs($admin)
@@ -184,13 +212,17 @@ class AdminUsersTest extends TestCase
         $otherSuperAdmin = $this->userWithRole('super-admin');
 
         $this->actingAs($superAdmin)
-            ->delete(route('admin.users.destroy', $otherSuperAdmin, absolute: false))
+            ->delete(route('admin.users.destroy', $otherSuperAdmin, absolute: false), [
+                'name' => $otherSuperAdmin->name,
+            ])
             ->assertRedirect();
 
         $this->assertModelMissing($otherSuperAdmin);
 
         $this->actingAs($superAdmin)
-            ->delete(route('admin.users.destroy', $superAdmin, absolute: false))
+            ->delete(route('admin.users.destroy', $superAdmin, absolute: false), [
+                'name' => $superAdmin->name,
+            ])
             ->assertForbidden();
 
         $this->actingAs($superAdmin)

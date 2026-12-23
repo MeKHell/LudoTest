@@ -23,6 +23,8 @@ return [
     'cancel' => 'Cancel',
     'delete_confirm_title' => 'Delete this account?',
     'delete_confirm_body' => '{name} and the data tied to this account will be permanently deleted.',
+    'delete_confirm_name' => 'Type {name} to confirm deletion.',
+    'delete_failed' => 'The account could not be deleted.',
     'empty' => 'No accounts yet.',
     'search' => 'Search accounts',
     'search_placeholder' => 'Search by name or email',
