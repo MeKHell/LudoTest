@@ -7,6 +7,7 @@ return [
     'games' => 'Games',
     'login' => 'Login',
     'admin' => 'Admin',
+    'accounts' => 'Accounts',
     'profile' => 'Profile',
     'logout' => 'Logout',
     'platform' => 'Platform',
