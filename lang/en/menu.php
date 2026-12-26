@@ -13,6 +13,7 @@ return [
     'platform' => 'Platform',
     'loading' => 'Loading…',
     'load_failed' => 'Could not load this section. The rest of the page is still available.',
+    'settings' => 'Settings',
     'ludoCH' => 'STLA',
     'project' => 'Project',
 ];

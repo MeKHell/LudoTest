@@ -1,20 +1,11 @@
 <?php
 
 return [
-    /*
-     * |--------------------------------------------------------------------------
-     * | Authentication Language Lines
-     * |--------------------------------------------------------------------------
-     * |
-     * | The following language lines are used during authentication for various
-     * | messages that we need to display to the user. You are free to modify
-     * | these language lines according to your application's requirements.
-     * |
-     */
-    'failed' => 'These credentials do not match our records.',
+    'failed' => 'Ces identifiants ne correspondent pas à nos enregistrements.',
     'suspended' => 'Ce compte est suspendu.',
-    'password' => 'The provided password is incorrect.',
-    'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
+    'password' => 'Le mot de passe fourni est incorrect.',
+    'throttle' => 'Trop de tentatives de connexion. Veuillez réessayer dans :seconds secondes.',
+    'invite_invalid' => 'Ce code d’invitation n’est pas valide.',
     'forced_reset_title' => 'Réinitialisation du mot de passe requise',
     'forced_reset_description' => 'Ce compte doit réinitialiser son mot de passe. Suivez les instructions de l’e-mail que vous avez reçu.',
     'forced_reset_missing_email' => 'Si vous ne trouvez pas l’e-mail, utilisez',
@@ -25,4 +16,58 @@ return [
     'forced_reset_line' => 'Un administrateur a émis une instruction de réinitialisation de mot de passe. Vous devez réinitialiser votre mot de passe en utilisant ce lien.',
     'forced_reset_action' => 'Réinitialiser le mot de passe',
     'forced_reset_expire' => 'Ce lien de réinitialisation expirera dans :count minutes.',
+    'reset_subject' => 'Réinitialiser le mot de passe',
+    'reset_line' => 'Vous recevez cet e-mail parce que nous avons reçu une demande de réinitialisation du mot de passe pour votre compte.',
+    'reset_action' => 'Réinitialiser le mot de passe',
+    'reset_expire' => 'Ce lien de réinitialisation expirera dans :count minutes.',
+    'reset_ignore' => 'Si vous n’avez pas demandé de réinitialisation, aucune action supplémentaire n’est requise.',
+    'login_title' => 'Connectez-vous à votre compte',
+    'login_description' => 'Saisissez votre e-mail et votre mot de passe ci-dessous pour vous connecter',
+    'login_head' => 'Connexion',
+    'email' => 'Adresse e-mail',
+    'email_placeholder' => 'email@example.com',
+    'password_label' => 'Mot de passe',
+    'password_placeholder' => 'Mot de passe',
+    'forgot_password' => 'Mot de passe oublié ?',
+    'remember' => 'Se souvenir de moi',
+    'login' => 'Connexion',
+    'no_account' => 'Vous n’avez pas de compte ?',
+    'sign_up' => 'S’inscrire',
+    'register_title' => 'Créer un compte',
+    'register_description' => 'Saisissez vos informations et le code de la communauté pour créer votre compte',
+    'register_head' => 'Inscription',
+    'name' => 'Nom',
+    'name_placeholder' => 'Nom complet',
+    'confirm_password' => 'Confirmer le mot de passe',
+    'community_token' => 'Code de la communauté',
+    'create_account' => 'Créer le compte',
+    'have_account' => 'Vous avez déjà un compte ?',
+    'forgot_title' => 'Mot de passe oublié',
+    'forgot_description' => 'Saisissez votre e-mail pour recevoir un lien de réinitialisation',
+    'email_reset_link' => 'Envoyer le lien de réinitialisation',
+    'return_to' => 'Ou, retourner à la',
+    'log_in_link' => 'connexion',
+    'reset_title' => 'Réinitialiser le mot de passe',
+    'reset_description' => 'Veuillez saisir votre nouveau mot de passe ci-dessous',
+    'reset_head' => 'Réinitialiser le mot de passe',
+    'email_short' => 'E-mail',
+    'verify_title' => 'Vérifier l’e-mail',
+    'verify_description' => 'La vérification de l’e-mail n’est pas activée sur cette application.',
+    'verify_head' => 'Vérification de l’e-mail',
+    'verification_sent' => 'Un nouveau lien de vérification a été envoyé à l’adresse e-mail indiquée lors de l’inscription.',
+    'log_out' => 'Se déconnecter',
+    'two_factor_head' => 'Authentification à deux facteurs',
+    'recovery_title' => 'Code de récupération',
+    'recovery_description' => 'Confirmez l’accès à votre compte en saisissant l’un de vos codes de récupération d’urgence.',
+    'recovery_toggle' => 'vous connecter avec un code d’authentification',
+    'recovery_placeholder' => 'Saisir le code de récupération',
+    'auth_code_title' => 'Code d’authentification',
+    'auth_code_description' => 'Saisissez le code fourni par votre application d’authentification.',
+    'auth_code_toggle' => 'vous connecter avec un code de récupération',
+    'continue' => 'Continuer',
+    'or_you_can' => 'ou vous pouvez',
+    'confirm_title' => 'Confirmez votre mot de passe',
+    'confirm_description' => 'Ceci est une zone sécurisée. Veuillez confirmer votre mot de passe avant de continuer.',
+    'confirm_head' => 'Confirmer le mot de passe',
+    'confirm_password_button' => 'Confirmer le mot de passe',
 ];

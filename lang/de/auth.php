@@ -1,20 +1,11 @@
 <?php
 
 return [
-    /*
-     * |--------------------------------------------------------------------------
-     * | Authentication Language Lines
-     * |--------------------------------------------------------------------------
-     * |
-     * | The following language lines are used during authentication for various
-     * | messages that we need to display to the user. You are free to modify
-     * | these language lines according to your application's requirements.
-     * |
-     */
-    'failed' => 'These credentials do not match our records.',
+    'failed' => 'Diese Anmeldedaten stimmen nicht mit unseren Unterlagen überein.',
     'suspended' => 'Dieses Konto ist gesperrt.',
-    'password' => 'The provided password is incorrect.',
-    'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
+    'password' => 'Das angegebene Passwort ist falsch.',
+    'throttle' => 'Zu viele Anmeldeversuche. Bitte versuchen Sie es in :seconds Sekunden erneut.',
+    'invite_invalid' => 'Dieser Einladungscode ist ungültig.',
     'forced_reset_title' => 'Passwortzurücksetzung erforderlich',
     'forced_reset_description' => 'Dieses Konto muss das Passwort zurücksetzen. Folgen Sie den Anweisungen in der E-Mail, die Sie erhalten haben.',
     'forced_reset_missing_email' => 'Wenn Sie die E-Mail nicht finden, verwenden Sie',
@@ -25,4 +16,58 @@ return [
     'forced_reset_line' => 'Ein Administrator hat eine Anweisung zum Zurücksetzen des Passworts erteilt. Sie müssen Ihr Passwort über diesen Link zurücksetzen.',
     'forced_reset_action' => 'Passwort zurücksetzen',
     'forced_reset_expire' => 'Dieser Link zum Zurücksetzen läuft in :count Minuten ab.',
+    'reset_subject' => 'Passwort zurücksetzen',
+    'reset_line' => 'Sie erhalten diese E-Mail, weil wir eine Anfrage zum Zurücksetzen des Passworts für Ihr Konto erhalten haben.',
+    'reset_action' => 'Passwort zurücksetzen',
+    'reset_expire' => 'Dieser Link zum Zurücksetzen läuft in :count Minuten ab.',
+    'reset_ignore' => 'Wenn Sie keine Zurücksetzung angefordert haben, ist keine weitere Aktion erforderlich.',
+    'login_title' => 'Bei Ihrem Konto anmelden',
+    'login_description' => 'Geben Sie unten Ihre E-Mail-Adresse und Ihr Passwort ein',
+    'login_head' => 'Anmelden',
+    'email' => 'E-Mail-Adresse',
+    'email_placeholder' => 'email@example.com',
+    'password_label' => 'Passwort',
+    'password_placeholder' => 'Passwort',
+    'forgot_password' => 'Passwort vergessen?',
+    'remember' => 'Angemeldet bleiben',
+    'login' => 'Anmelden',
+    'no_account' => 'Noch kein Konto?',
+    'sign_up' => 'Registrieren',
+    'register_title' => 'Konto erstellen',
+    'register_description' => 'Geben Sie Ihre Daten und den Community-Code ein, um Ihr Konto zu erstellen',
+    'register_head' => 'Registrieren',
+    'name' => 'Name',
+    'name_placeholder' => 'Vollständiger Name',
+    'confirm_password' => 'Passwort bestätigen',
+    'community_token' => 'Community-Code',
+    'create_account' => 'Konto erstellen',
+    'have_account' => 'Sie haben bereits ein Konto?',
+    'forgot_title' => 'Passwort vergessen',
+    'forgot_description' => 'Geben Sie Ihre E-Mail-Adresse ein, um einen Link zum Zurücksetzen zu erhalten',
+    'email_reset_link' => 'Link zum Zurücksetzen senden',
+    'return_to' => 'Oder zurück zur',
+    'log_in_link' => 'Anmeldung',
+    'reset_title' => 'Passwort zurücksetzen',
+    'reset_description' => 'Bitte geben Sie unten Ihr neues Passwort ein',
+    'reset_head' => 'Passwort zurücksetzen',
+    'email_short' => 'E-Mail',
+    'verify_title' => 'E-Mail bestätigen',
+    'verify_description' => 'Die E-Mail-Bestätigung ist in dieser Anwendung nicht aktiviert.',
+    'verify_head' => 'E-Mail-Bestätigung',
+    'verification_sent' => 'Ein neuer Bestätigungslink wurde an die E-Mail-Adresse gesendet, die Sie bei der Registrierung angegeben haben.',
+    'log_out' => 'Abmelden',
+    'two_factor_head' => 'Zwei-Faktor-Authentifizierung',
+    'recovery_title' => 'Wiederherstellungscode',
+    'recovery_description' => 'Bestätigen Sie den Zugriff auf Ihr Konto, indem Sie einen Ihrer Notfall-Wiederherstellungscodes eingeben.',
+    'recovery_toggle' => 'mit einem Authentifizierungscode anmelden',
+    'recovery_placeholder' => 'Wiederherstellungscode eingeben',
+    'auth_code_title' => 'Authentifizierungscode',
+    'auth_code_description' => 'Geben Sie den Authentifizierungscode aus Ihrer Authenticator-App ein.',
+    'auth_code_toggle' => 'mit einem Wiederherstellungscode anmelden',
+    'continue' => 'Weiter',
+    'or_you_can' => 'oder Sie können sich',
+    'confirm_title' => 'Passwort bestätigen',
+    'confirm_description' => 'Dies ist ein geschützter Bereich. Bitte bestätigen Sie Ihr Passwort, bevor Sie fortfahren.',
+    'confirm_head' => 'Passwort bestätigen',
+    'confirm_password_button' => 'Passwort bestätigen',
 ];

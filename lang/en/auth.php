@@ -1,20 +1,11 @@
 <?php
 
 return [
-    /*
-     * |--------------------------------------------------------------------------
-     * | Authentication Language Lines
-     * |--------------------------------------------------------------------------
-     * |
-     * | The following language lines are used during authentication for various
-     * | messages that we need to display to the user. You are free to modify
-     * | these language lines according to your application's requirements.
-     * |
-     */
     'failed' => 'These credentials do not match our records.',
     'suspended' => 'This account is suspended.',
     'password' => 'The provided password is incorrect.',
     'throttle' => 'Too many login attempts. Please try again in :seconds seconds.',
+    'invite_invalid' => 'This invite token is invalid.',
     'forced_reset_title' => 'Password reset required',
     'forced_reset_description' => 'This account needs a password reset. Follow the instructions in the email you received.',
     'forced_reset_missing_email' => 'If you cannot find the email, use',
@@ -25,4 +16,58 @@ return [
     'forced_reset_line' => 'An administrator issued a password reset instruction. You are required to reset your password using this link.',
     'forced_reset_action' => 'Reset password',
     'forced_reset_expire' => 'This password reset link will expire in :count minutes.',
+    'reset_subject' => 'Reset password',
+    'reset_line' => 'You are receiving this email because we received a password reset request for your account.',
+    'reset_action' => 'Reset password',
+    'reset_expire' => 'This password reset link will expire in :count minutes.',
+    'reset_ignore' => 'If you did not request a password reset, no further action is required.',
+    'login_title' => 'Log in to your account',
+    'login_description' => 'Enter your email and password below to log in',
+    'login_head' => 'Log in',
+    'email' => 'Email address',
+    'email_placeholder' => 'email@example.com',
+    'password_label' => 'Password',
+    'password_placeholder' => 'Password',
+    'forgot_password' => 'Forgot password?',
+    'remember' => 'Remember me',
+    'login' => 'Log in',
+    'no_account' => "Don't have an account?",
+    'sign_up' => 'Sign up',
+    'register_title' => 'Create an account',
+    'register_description' => 'Enter your details and the community token to create your account',
+    'register_head' => 'Register',
+    'name' => 'Name',
+    'name_placeholder' => 'Full name',
+    'confirm_password' => 'Confirm password',
+    'community_token' => 'Community token',
+    'create_account' => 'Create account',
+    'have_account' => 'Already have an account?',
+    'forgot_title' => 'Forgot password',
+    'forgot_description' => 'Enter your email to receive a password reset link',
+    'email_reset_link' => 'Email password reset link',
+    'return_to' => 'Or, return to',
+    'log_in_link' => 'log in',
+    'reset_title' => 'Reset password',
+    'reset_description' => 'Please enter your new password below',
+    'reset_head' => 'Reset password',
+    'email_short' => 'Email',
+    'verify_title' => 'Verify email',
+    'verify_description' => 'Email verification is not enabled on this application.',
+    'verify_head' => 'Email verification',
+    'verification_sent' => 'A new verification link has been sent to the email address you provided during registration.',
+    'log_out' => 'Log out',
+    'two_factor_head' => 'Two-Factor Authentication',
+    'recovery_title' => 'Recovery Code',
+    'recovery_description' => 'Please confirm access to your account by entering one of your emergency recovery codes.',
+    'recovery_toggle' => 'login using an authentication code',
+    'recovery_placeholder' => 'Enter recovery code',
+    'auth_code_title' => 'Authentication Code',
+    'auth_code_description' => 'Enter the authentication code provided by your authenticator application.',
+    'auth_code_toggle' => 'login using a recovery code',
+    'continue' => 'Continue',
+    'or_you_can' => 'or you can',
+    'confirm_title' => 'Confirm your password',
+    'confirm_description' => 'This is a secure area of the application. Please confirm your password before continuing.',
+    'confirm_head' => 'Confirm password',
+    'confirm_password_button' => 'Confirm password',
 ];
