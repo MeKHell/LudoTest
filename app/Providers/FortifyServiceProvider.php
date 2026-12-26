@@ -88,30 +88,58 @@ class FortifyServiceProvider extends ServiceProvider
      */
     private function configureViews(): void
     {
-        Fortify::loginView(fn (Request $request) => Inertia::render('auth/login', [
-            'canResetPassword' => Features::enabled(Features::resetPasswords()),
-            'canRegister' => Features::enabled(Features::registration()),
-            'status' => $request->hasSession() ? $request->session()->get('status') : null,
-        ]));
+        Fortify::loginView(function (Request $request) {
+            syncLangFiles(['auth']);
 
-        Fortify::resetPasswordView(fn (Request $request) => Inertia::render('auth/reset-password', [
-            'email' => $request->email,
-            'token' => $request->route('token'),
-        ]));
+            return Inertia::render('auth/login', [
+                'canResetPassword' => Features::enabled(Features::resetPasswords()),
+                'canRegister' => Features::enabled(Features::registration()),
+                'status' => $request->hasSession() ? $request->session()->get('status') : null,
+            ]);
+        });
 
-        Fortify::requestPasswordResetLinkView(fn (Request $request) => Inertia::render('auth/forgot-password', [
-            'status' => $request->hasSession() ? $request->session()->get('status') : null,
-        ]));
+        Fortify::resetPasswordView(function (Request $request) {
+            syncLangFiles(['auth']);
 
-        Fortify::verifyEmailView(fn (Request $request) => Inertia::render('auth/verify-email', [
-            'status' => $request->hasSession() ? $request->session()->get('status') : null,
-        ]));
+            return Inertia::render('auth/reset-password', [
+                'email' => $request->email,
+                'token' => $request->route('token'),
+            ]);
+        });
 
-        Fortify::registerView(fn () => Inertia::render('auth/register'));
+        Fortify::requestPasswordResetLinkView(function (Request $request) {
+            syncLangFiles(['auth']);
 
-        Fortify::twoFactorChallengeView(fn () => Inertia::render('auth/two-factor-challenge'));
+            return Inertia::render('auth/forgot-password', [
+                'status' => $request->hasSession() ? $request->session()->get('status') : null,
+            ]);
+        });
 
-        Fortify::confirmPasswordView(fn () => Inertia::render('auth/confirm-password'));
+        Fortify::verifyEmailView(function (Request $request) {
+            syncLangFiles(['auth']);
+
+            return Inertia::render('auth/verify-email', [
+                'status' => $request->hasSession() ? $request->session()->get('status') : null,
+            ]);
+        });
+
+        Fortify::registerView(function () {
+            syncLangFiles(['auth']);
+
+            return Inertia::render('auth/register');
+        });
+
+        Fortify::twoFactorChallengeView(function () {
+            syncLangFiles(['auth']);
+
+            return Inertia::render('auth/two-factor-challenge');
+        });
+
+        Fortify::confirmPasswordView(function () {
+            syncLangFiles(['auth']);
+
+            return Inertia::render('auth/confirm-password');
+        });
     }
 
     /**

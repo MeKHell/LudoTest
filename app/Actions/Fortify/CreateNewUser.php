@@ -44,7 +44,7 @@ class CreateNewUser implements CreatesNewUsers
 
             if ($invite === null) {
                 throw ValidationException::withMessages([
-                    'registration_token' => 'This invite token is invalid.',
+                    'registration_token' => __('auth.invite_invalid'),
                 ]);
             }
 
