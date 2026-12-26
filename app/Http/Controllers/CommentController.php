@@ -18,7 +18,7 @@ class CommentController extends Controller
         $comment = $request->input('comment');
         $uid = $request->user()->id;
 
-        $lang = $request->user()->lang;
+        $lang = app()->getLocale();
         $clean_comment = trim(rm_blank_lines(strip_tags($comment)));
 
         if (! Game::find($id)) {
@@ -60,7 +60,7 @@ class CommentController extends Controller
             'comment' => ['required', 'string', 'max:'.config('app.max_comment_length')],
         ]);
 
-        $lang = $request->user()->lang ?? $comment->lang;
+        $lang = app()->getLocale() ?: $comment->lang;
         $cleanComment = trim(rm_blank_lines(strip_tags($validated['comment'])));
 
         $tk = TranslationKeyController::ADD($cleanComment, $lang, 'game_comment');

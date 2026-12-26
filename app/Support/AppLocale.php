@@ -27,21 +27,27 @@ class AppLocale
     {
         $fallback = config('app.fallback_locale');
 
-        return self::isAvailable($fallback) ? $fallback : 'de';
+        return self::isAvailable($fallback) ? $fallback : 'en';
     }
 
     public static function resolve(Request $request): string
     {
-        $user = $request->user();
+        $header = $request->header('X-Locale');
 
-        if ($user && self::isAvailable($user->lang)) {
-            return $user->lang;
+        if (self::isAvailable($header)) {
+            return $header;
         }
 
         $cookie = self::cookieChoice($request);
 
         if ($cookie !== null) {
             return $cookie;
+        }
+
+        $user = $request->user();
+
+        if ($user && self::isAvailable($user->lang)) {
+            return $user->lang;
         }
 
         foreach ($request->getLanguages() as $language) {
@@ -79,7 +85,7 @@ class AppLocale
 
     public static function makeCookie(string $lang): Cookie
     {
-        return cookie(self::COOKIE, $lang, 60 * 24 * 365);
+        return cookie(self::COOKIE, $lang, 60 * 24 * 365, httpOnly: false);
     }
 
     public static function forUser(User $user): string

@@ -1,3 +1,5 @@
+import { localeRequestHeaders } from '@/lib/locale';
+
 export class HttpError extends Error {
     status: number;
 
@@ -16,12 +18,21 @@ export async function fetchJson<T>(
     input: RequestInfo | URL,
     init?: RequestInit,
 ): Promise<T> {
+    const headers = new Headers(init?.headers);
+
+    if (!headers.has('Accept')) {
+        headers.set('Accept', 'application/json');
+    }
+
+    const localeHeaders = localeRequestHeaders();
+
+    if (localeHeaders['X-Locale'] && !headers.has('X-Locale')) {
+        headers.set('X-Locale', localeHeaders['X-Locale']);
+    }
+
     const response = await fetch(input, {
         ...init,
-        headers: {
-            Accept: 'application/json',
-            ...(init?.headers ?? {}),
-        },
+        headers,
     });
 
     if (!response.ok) {
