@@ -5,10 +5,10 @@ namespace App\Providers;
 use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Models\User;
+use App\Support\AppLocale;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
@@ -30,8 +30,12 @@ class FortifyServiceProvider extends ServiceProvider
         {
             public function toResponse($request)
             {
-                if ($request->user() && $request->hasSession()) {
-                    $request->session()->put('locale', Auth::user()->lang);
+                $user = $request->user();
+
+                if ($user && $request->hasSession()) {
+                    AppLocale::rememberIfEmpty($user, $request);
+                    $user->refresh();
+                    $request->session()->put('locale', AppLocale::resolve($request));
                 }
 
                 return redirect(config('fortify.home'));

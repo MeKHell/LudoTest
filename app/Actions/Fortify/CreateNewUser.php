@@ -5,6 +5,7 @@ namespace App\Actions\Fortify;
 use App\Models\RegistrationToken;
 use App\Models\Role;
 use App\Models\User;
+use App\Support\AppLocale;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
@@ -51,6 +52,7 @@ class CreateNewUser implements CreatesNewUsers
                 'name' => $input['name'],
                 'email' => $input['email'],
                 'password' => $input['password'],
+                'lang' => AppLocale::cookieChoice(request()),
             ]);
 
             $userRole = Role::where('slug', 'user')->first();

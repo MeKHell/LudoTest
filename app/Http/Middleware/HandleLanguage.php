@@ -2,20 +2,28 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\AppLocale;
+use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Closure;
 
 class HandleLanguage
 {
     /**
      * Handle an incoming request.
      *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
-        app()->setLocale($request->session()->get('locale', config('app.locale')));
+        $locale = AppLocale::resolve($request);
+
+        app()->setLocale($locale);
+
+        if ($request->user() && $request->hasSession()) {
+            $request->session()->put('locale', $locale);
+        }
+
         return $next($request);
     }
 }
