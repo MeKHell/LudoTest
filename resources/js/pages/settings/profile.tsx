@@ -1,5 +1,5 @@
 import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
-import { type BreadcrumbItem, type SharedData } from '@/types';
+import { type SharedData } from '@/types';
 import { Transition } from '@headlessui/react';
 import { Form, Head, usePage } from '@inertiajs/react';
 
@@ -9,16 +9,10 @@ import InputError from '@/components/input-error';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { useLang } from '@/hooks/useLang';
 import AppLayout from '@/layouts/app-layout';
 import SettingsLayout from '@/layouts/settings/layout';
 import { edit } from '@/routes/profile';
-
-const breadcrumbs: BreadcrumbItem[] = [
-    {
-        title: 'Profile settings',
-        href: edit().url,
-    },
-];
 
 export default function Profile({
     mustVerifyEmail,
@@ -30,16 +24,26 @@ export default function Profile({
     registrationTokens: { id: number; token: string }[];
 }) {
     const { auth } = usePage<SharedData>().props;
+    const { t } = useLang();
+
+    const breadcrumbs = [
+        {
+            title: t('settings.profile_settings'),
+            href: edit().url,
+        },
+    ];
 
     return (
         <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="Profile settings" />
+            <Head title={t('settings.profile_settings')} />
 
             <SettingsLayout>
                 <div className="space-y-6">
                     <HeadingSmall
-                        title="Profile information"
-                        description="Update your name and email address"
+                        title={t('settings.profile_information')}
+                        description={t(
+                            'settings.profile_information_description',
+                        )}
                     />
 
                     <Form
@@ -52,7 +56,9 @@ export default function Profile({
                         {({ processing, recentlySuccessful, errors }) => (
                             <>
                                 <div className="grid gap-2">
-                                    <Label htmlFor="name">Name</Label>
+                                    <Label htmlFor="name">
+                                        {t('settings.name')}
+                                    </Label>
 
                                     <Input
                                         id="name"
@@ -61,7 +67,9 @@ export default function Profile({
                                         name="name"
                                         required
                                         autoComplete="name"
-                                        placeholder="Full name"
+                                        placeholder={t(
+                                            'settings.name_placeholder',
+                                        )}
                                     />
 
                                     <InputError
@@ -71,7 +79,9 @@ export default function Profile({
                                 </div>
 
                                 <div className="grid gap-2">
-                                    <Label htmlFor="email">Email address</Label>
+                                    <Label htmlFor="email">
+                                        {t('settings.email')}
+                                    </Label>
 
                                     <Input
                                         id="email"
@@ -81,7 +91,9 @@ export default function Profile({
                                         name="email"
                                         required
                                         autoComplete="username"
-                                        placeholder="Email address"
+                                        placeholder={t(
+                                            'settings.email_placeholder',
+                                        )}
                                     />
 
                                     <InputError
@@ -93,13 +105,13 @@ export default function Profile({
                                 {mustVerifyEmail &&
                                     auth.user.email_verified_at === null && (
                                         <p className="-mt-4 text-sm text-muted-foreground">
-                                            Your email address is unverified.
+                                            {t('settings.email_unverified')}
                                             {status ===
                                                 'verification-link-sent' && (
                                                 <span className="mt-2 block text-sm font-medium text-green-600">
-                                                    A new verification link has
-                                                    been sent to your email
-                                                    address.
+                                                    {t(
+                                                        'settings.verification_sent',
+                                                    )}
                                                 </span>
                                             )}
                                         </p>
@@ -110,7 +122,7 @@ export default function Profile({
                                         disabled={processing}
                                         data-test="update-profile-button"
                                     >
-                                        Save
+                                        {t('settings.save')}
                                     </Button>
 
                                     <Transition
@@ -121,7 +133,7 @@ export default function Profile({
                                         leaveTo="opacity-0"
                                     >
                                         <p className="text-sm text-neutral-600">
-                                            Saved
+                                            {t('settings.saved')}
                                         </p>
                                     </Transition>
                                 </div>
@@ -132,8 +144,8 @@ export default function Profile({
 
                 <div className="space-y-6">
                     <HeadingSmall
-                        title="Invite token"
-                        description="Generate a one-time token and share it with someone you want to invite. Registration deletes the token, so it cannot be used again."
+                        title={t('settings.invite_title')}
+                        description={t('settings.invite_description')}
                     />
 
                     {registrationTokens.length > 0 && (
@@ -143,7 +155,7 @@ export default function Profile({
                                     <Input
                                         readOnly
                                         value={invite.token}
-                                        aria-label="Unused invite token"
+                                        aria-label={t('settings.invite_unused')}
                                     />
                                 </li>
                             ))}
@@ -163,9 +175,11 @@ export default function Profile({
                                     }
                                     data-test="generate-registration-token"
                                 >
-                                    Generate token
+                                    {t('settings.generate_token')}
                                 </Button>
-                                <InputError message={errors.registration_token} />
+                                <InputError
+                                    message={errors.registration_token}
+                                />
                             </div>
                         )}
                     </Form>

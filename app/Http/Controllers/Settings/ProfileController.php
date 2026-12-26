@@ -20,6 +20,8 @@ class ProfileController extends Controller
      */
     public function edit(Request $request): Response
     {
+        syncLangFiles(['settings', 'menu']);
+
         return Inertia::render('settings/profile', [
             'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
             'status' => $request->session()->get('status'),
@@ -39,7 +41,7 @@ class ProfileController extends Controller
 
         if ($user->registrationTokens()->count() >= 5) {
             throw ValidationException::withMessages([
-                'registration_token' => 'You already have 5 unused invite tokens.',
+                'registration_token' => __('settings.invite_limit'),
             ]);
         }
 

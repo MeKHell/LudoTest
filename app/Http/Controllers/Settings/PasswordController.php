@@ -16,6 +16,8 @@ class PasswordController extends Controller
      */
     public function edit(): Response
     {
+        syncLangFiles(['settings', 'menu']);
+
         return Inertia::render('settings/password');
     }
 
