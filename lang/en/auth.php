@@ -70,4 +70,5 @@ return [
     'confirm_description' => 'This is a secure area of the application. Please confirm your password before continuing.',
     'confirm_head' => 'Confirm password',
     'confirm_password_button' => 'Confirm password',
+    'language' => 'Language',
 ];

@@ -70,4 +70,5 @@ return [
     'confirm_description' => 'Ceci est une zone sécurisée. Veuillez confirmer votre mot de passe avant de continuer.',
     'confirm_head' => 'Confirmer le mot de passe',
     'confirm_password_button' => 'Confirmer le mot de passe',
+    'language' => 'Langue',
 ];

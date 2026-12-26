@@ -70,4 +70,5 @@ return [
     'confirm_description' => 'Dies ist ein geschützter Bereich. Bitte bestätigen Sie Ihr Passwort, bevor Sie fortfahren.',
     'confirm_head' => 'Passwort bestätigen',
     'confirm_password_button' => 'Passwort bestätigen',
+    'language' => 'Sprache',
 ];
