@@ -219,6 +219,26 @@ class CommentTest extends TestCase
             ->assertJsonCount(2);
     }
 
+    public function test_a_new_comment_uses_the_resolved_request_locale(): void
+    {
+        $this->owner->update(['lang' => 'de']);
+        $this->comment->delete();
+
+        $this->actingAs($this->owner)
+            ->withHeaders(['X-Locale' => 'it'])
+            ->post(route('api.comment.store'), [
+                'game_id' => $this->game->id,
+                'comment' => 'Commento in italiano',
+            ])
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('comments', [
+            'game_id' => $this->game->id,
+            'writer' => $this->owner->id,
+            'lang' => 'it',
+        ]);
+    }
+
     public function test_deleted_comment_cannot_be_updated_or_deleted_again(): void
     {
         $this->actingAs($this->owner)->deleteJson(
