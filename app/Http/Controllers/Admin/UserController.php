@@ -16,7 +16,7 @@ class UserController extends Controller
 {
     public function index(Request $request): Response
     {
-        syncLangFiles(['admin', 'menu']);
+        syncLangFiles(['admin', 'menu', 'search']);
 
         $actor = $request->user();
         $superAdminCount = User::query()

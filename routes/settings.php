@@ -23,7 +23,7 @@ Route::middleware('auth')->group(function () {
         ->name('user-password.update');
 
     Route::get('settings/appearance', function () {
-        syncLangFiles(['settings', 'menu']);
+        syncLangFiles(['settings', 'menu', 'search']);
 
         return Inertia::render('settings/appearance');
     })->name('appearance.edit');

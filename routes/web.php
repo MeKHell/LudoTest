@@ -12,13 +12,13 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware(['auth'])->group(function () {
     Route::get('dashboard', function () {
-        syncLangFiles(['dashboard', 'menu']);
+        syncLangFiles(['dashboard', 'menu', 'search']);
 
         return Inertia::render('dashboard');
     })->name('dashboard');
 
     Route::get('/', function () {
-        syncLangFiles(['welcome', 'auth', 'menu']);
+        syncLangFiles(['welcome', 'auth', 'menu', 'search']);
 
         return Inertia::render(
             'welcome',
@@ -34,7 +34,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('game/{id}', function ($id) {
         Game::findOrFail($id);
-        syncLangFiles(['game', 'comment', 'menu']);
+        syncLangFiles(['game', 'comment', 'menu', 'search']);
 
         return Inertia::render('game', ['id' => $id, 'src' => null]);
     })->name('game_internal')->whereNumber('id');
