@@ -34,7 +34,7 @@ Route::middleware(['auth'])->group(function () {
 
     Route::get('game/{id}', function ($id) {
         Game::findOrFail($id);
-        syncLangFiles(['game', 'menu']);
+        syncLangFiles(['game', 'comment', 'menu']);
 
         return Inertia::render('game', ['id' => $id, 'src' => null]);
     })->name('game_internal')->whereNumber('id');
