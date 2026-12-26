@@ -37,7 +37,9 @@ export default function CommentManager({
                     <CommentDisplay
                         key={comment.id}
                         comment={comment}
+                        currentGameId={Number(gameId)}
                         className="mt-3"
+                        onChanged={loadComments}
                     />
                 ))
             )}

@@ -2,19 +2,17 @@
 
 namespace App\Models;
 
+use Database\Factories\CommentFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
-use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /**
  * @mixin IdeHelperComment
  */
 class Comment extends Model
 {
-    /** @use HasFactory<\Database\Factories\CommentFactory> */
+    /** @use HasFactory<CommentFactory> */
     use HasFactory;
 
     protected $fillable = [
@@ -25,7 +23,34 @@ class Comment extends Model
         'editor',
     ];
 
-    protected $with = ['translations','writtenIn', 'writer'];
+    protected $with = ['translations', 'writtenIn', 'writer'];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'deleted_at' => 'datetime',
+        ];
+    }
+
+    public function authorId(): int
+    {
+        return (int) $this->getAttributes()['writer'];
+    }
+
+    public function editorId(): ?int
+    {
+        $editor = $this->getAttributes()['editor'] ?? null;
+
+        return $editor === null ? null : (int) $editor;
+    }
+
+    public function isDeleted(): bool
+    {
+        return $this->deleted_at !== null;
+    }
 
     /**
      * @return BelongsTo<User,Comment>
@@ -44,6 +69,14 @@ class Comment extends Model
     }
 
     /**
+     * @return BelongsTo<User,Comment>
+     */
+    public function deletedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'deleted_by');
+    }
+
+    /**
      * @return BelongsTo<Game,Comment>
      */
     public function onGame(): BelongsTo
@@ -52,7 +85,7 @@ class Comment extends Model
     }
 
     /**
-     * @return HasOne<Language,Comment>
+     * @return BelongsTo<Language,Comment>
      */
     public function writtenIn(): BelongsTo
     {

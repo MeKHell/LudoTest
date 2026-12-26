@@ -74,12 +74,21 @@ export interface Game {
 
 export interface Comment {
     id: number;
+    game_id: number;
+    game_name?: string | null;
     created_at: string;
     updated_at: string;
     original_lang: Language;
     comment: Translations;
     writer: string;
+    editor_id?: number | null;
+    writer_id: number;
     editor?: string;
+    deleted_at?: string | null;
+    deleted_by?: string | null;
+    deleted_by_id?: number | null;
+    can_edit: boolean;
+    can_delete: boolean;
 }
 
 export interface Question {
